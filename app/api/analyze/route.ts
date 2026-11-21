@@ -10,6 +10,8 @@ import { AnalyzeRequestSchema, LIMITS } from "@/lib/validation/request.schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+/** Gemini calls take ~15–60 s (plus one possible corrective retry); allow up to 5 min on Vercel. */
+export const maxDuration = 300;
 
 /** Multipart cap: the 5 MB file plus room for the JD text and form boundaries. */
 const MULTIPART_MAX_BYTES = MAX_UPLOAD_BYTES + LIMITS.bodyMaxBytes;
