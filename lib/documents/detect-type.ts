@@ -1,12 +1,10 @@
 import { DocumentError } from "./errors";
+import { ACCEPTED_MIME } from "./limits";
 import { listZipEntries } from "./zip-inspect";
 
 export type DocumentKind = "pdf" | "docx";
 
-export const MIME: Record<DocumentKind, string> = {
-  pdf: "application/pdf",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-};
+export const MIME: Record<DocumentKind, string> = ACCEPTED_MIME;
 
 /** Browsers/clients sometimes send these for any file; they don't count as a claim. */
 const GENERIC_MIME = new Set(["", "application/octet-stream", "binary/octet-stream", "application/zip", "application/x-zip-compressed"]);

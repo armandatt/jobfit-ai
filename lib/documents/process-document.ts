@@ -5,7 +5,9 @@ import { DocumentError } from "./errors";
 import { extractDocxText } from "./extract-docx";
 import { extractPdfText } from "./extract-pdf";
 
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+import { MAX_UPLOAD_BYTES } from "./limits";
+
+export { MAX_UPLOAD_BYTES };
 
 export interface UploadedDocument {
   bytes: Buffer;

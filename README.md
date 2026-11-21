@@ -1,9 +1,18 @@
-# ResumeFit AI — Analysis Engine
+# ResumeFit AI
 
-Prompt-engineered resume ↔ job-description analysis for the SCSE4041 Prompt Engineering mini-project (Bennett University). Backend only; no UI yet.
+Prompt-engineered resume ↔ job-description analysis for the SCSE4041 Prompt Engineering mini-project (Bennett University).
 
 - **Milestone 1:** Gemini analysis engine — versioned prompts, provisional rubric, structured output, anti-fabrication checks.
 - **Milestone 2:** PDF/DOCX resume upload, extraction and preprocessing.
+- **Milestone 3:** Web app: landing page (`/`), analysis workspace (`/analyze`), results dashboard (`/results`).
+
+## Frontend
+- Next.js App Router, Tailwind CSS v4 (design tokens in `app/globals.css`, light and dark), Lucide icons. No component framework.
+- The workspace calls the real `POST /api/analyze`, using multipart for file uploads (with real upload progress) or JSON for pasted text. The response is validated with the same Zod schema before anything is rendered.
+- Loader steps are **illustrative** and run on a timer. The backend runs a single request, and no percentages are invented.
+- Results live in React context **in memory only**. Nothing goes to localStorage or sessionStorage, and a refresh clears them.
+- "Save as PDF" uses the browser's print dialog with a print stylesheet, so there is no PDF library.
+- Original bullets are not shown next to rewrites, because the API deliberately doesn't return resume text.
 
 ## Setup
 ```bash
@@ -101,11 +110,13 @@ upload → size cap (streamed, 5 MB) → form-shape check → JD validation
 ## Tests
 ```bash
 npm run typecheck
-npm test        # Vitest; Gemini is mocked; synthetic PDFs/DOCX are generated in memory
+npm test        # Vitest: engine, extraction, API (Gemini mocked) + frontend (jsdom, API mocked)
 ```
 
 ## Layout
-- `app/api/analyze/route.ts` — JSON + multipart entry point
+- `app/` — pages (`/`, `/analyze`, `/results`) and `api/analyze/route.ts` (JSON + multipart)
+- `components/` — `landing/`, `analyze/` (ResumeUploader, JobDescriptionEditor, AnalysisOptions, AnalyzeButton, AnalysisLoader), `results/` (MatchScoreCard, ScoreBreakdown, SkillTag, SkillAnalysis, RewrittenBulletCard, DetailedFeedback, ResultsHeader), `ui/`
+- `lib/client/` — browser API client, input validation, score bands
 - `lib/api/` — capped body reading, multipart parsing, HTTP error mapping
 - `lib/documents/` — type detection, ZIP inspection, PDF/DOCX extraction, `processDocument()`
 - `lib/preprocessing/` — normalization, anonymization, shared tech-term lexicon
