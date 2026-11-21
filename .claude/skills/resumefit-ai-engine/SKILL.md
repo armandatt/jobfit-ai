@@ -70,3 +70,8 @@ Cover: strong full-stack match; missing required skills; projects-but-no-interns
 
 ## Standards
 Strict TS, separation of concerns, no giant files, no unnecessary abstractions, no hardcoded creds, no storing resumes, no fake accuracy claims.
+
+## Evaluation (Milestone 4)
+Lives in `evaluation/` (see its README). Reuse production prompts/providers/schemas; never change a prompt without a new version id.
+Log ids/metrics only, never resume/JD text. Never fabricate results; only human-reviewed fabrication counts as confirmed.
+Default Gemini model is `gemini-3.5-flash` (2.5 models are closed to new keys); thinking LOW; timeout 120 s.

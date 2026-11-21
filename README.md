@@ -5,6 +5,13 @@ Prompt-engineered resume ↔ job-description analysis for the SCSE4041 Prompt En
 - **Milestone 1:** Gemini analysis engine — versioned prompts, provisional rubric, structured output, anti-fabrication checks.
 - **Milestone 2:** PDF/DOCX resume upload, extraction and preprocessing.
 - **Milestone 3:** Web app: landing page (`/`), analysis workspace (`/analyze`), results dashboard (`/results`).
+- **Milestone 4:** Evaluation framework: 25 synthetic cases, prompt (V0/V1/V2) and model (Gemini/GPT) comparison, metrics and reports. See [`evaluation/README.md`](evaluation/README.md).
+
+```bash
+npm run evaluate:validate                              # dataset check, no API calls
+npm run evaluate -- --preset smoke                     # 6 real Gemini calls
+npm run evaluate -- --preset prompt-comparison --yes   # RQ1, 75 calls
+```
 
 ## Frontend
 - Next.js App Router, Tailwind CSS v4 (design tokens in `app/globals.css`, light and dark), Lucide icons. No component framework.
@@ -24,8 +31,11 @@ npm run dev                  # http://localhost:3000
 | Variable | Required | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | yes | — |
-| `GEMINI_MODEL` | no | `gemini-2.5-flash` |
-| `GEMINI_TIMEOUT_MS` | no | `30000` |
+| `GEMINI_MODEL` | no | `gemini-3.5-flash` |
+| `GEMINI_TIMEOUT_MS` | no | `120000` |
+| `GEMINI_THINKING_LEVEL` | no | `LOW` |
+| `OPENAI_API_KEY` | evaluation only | — |
+| `OPENAI_MODEL` | evaluation only | `gpt-4.1-mini` |
 
 ## Input formats
 | Input | Formats | Limits |

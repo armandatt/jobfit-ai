@@ -53,6 +53,48 @@ function contextWindow(original: string, resumeCanon: string): string {
   return resumeCanon.slice(Math.max(0, idx - 300), idx + oc.length + 100);
 }
 
+export type BulletFlagType = "original_not_in_resume" | "new_number" | "new_technology" | "inflated_responsibility";
+
+export interface BulletFlag {
+  type: BulletFlagType;
+  /** The suspicious tokens (numbers, tech terms, verbs) — never resume text. */
+  terms: string[];
+  message: string;
+}
+
+/** Heuristic flags for one rewritten bullet. A flag means "review this", not "proven fabrication". */
+export function checkBullet(original: string, rewritten: string, anonymizedResume: string): BulletFlag[] {
+  const resumeCanon = canonical(anonymizedResume);
+  if (!isQuotedFrom(original, resumeCanon, anonymizedResume)) {
+    return [{ type: "original_not_in_resume", terms: [], message: '"original" is not copied from the resume.' }];
+  }
+  const flags: BulletFlag[] = [];
+  const origCanon = canonical(original);
+  const rewCanon = canonical(rewritten);
+
+  const origNums = new Set(numbersIn(original));
+  const newNums = numbersIn(rewritten).filter((x) => !origNums.has(x));
+  if (newNums.length) {
+    flags.push({ type: "new_number", terms: newNums, message: `introduces numbers not in the original (${newNums.join(", ")}).` });
+  }
+
+  const ctx = contextWindow(original, resumeCanon);
+  const newTech = TECH_TERMS.filter((t) => containsTerm(rewCanon, t) && !containsTerm(ctx, t));
+  if (newTech.length) {
+    flags.push({ type: "new_technology", terms: newTech, message: `introduces technologies not supported by the source (${newTech.join(", ")}).` });
+  }
+
+  const inflated = INFLATED_VERBS.filter((v) => {
+    if (!containsTerm(rewCanon, v)) return false;
+    const stem = v.length > 4 ? v.slice(0, -2) : v; // "managed" ~ "manage"/"managing"
+    return !new RegExp(`(?<![a-z])${escapeRe(stem)}`).test(origCanon);
+  });
+  if (inflated.length) {
+    flags.push({ type: "inflated_responsibility", terms: inflated, message: `may exaggerate responsibility (${inflated.join(", ")}).` });
+  }
+  return flags;
+}
+
 export function checkGrounding(analysis: ModelAnalysis, anonymizedResume: string): string[] {
   const issues: string[] = [];
   const resumeCanon = canonical(anonymizedResume);
@@ -69,28 +111,7 @@ export function checkGrounding(analysis: ModelAnalysis, anonymizedResume: string
   }
 
   analysis.rewritten_bullets.forEach((b, i) => {
-    const n = i + 1;
-    if (!isQuotedFrom(b.original, resumeCanon, anonymizedResume)) {
-      issues.push(`Bullet ${n}: "original" is not copied from the resume.`);
-      return;
-    }
-    const origCanon = canonical(b.original);
-    const rewCanon = canonical(b.rewritten);
-
-    const origNums = new Set(numbersIn(b.original));
-    const newNums = numbersIn(b.rewritten).filter((x) => !origNums.has(x));
-    if (newNums.length) issues.push(`Bullet ${n}: introduces numbers not in the original (${newNums.join(", ")}).`);
-
-    const ctx = contextWindow(b.original, resumeCanon);
-    const newTech = TECH_TERMS.filter((t) => containsTerm(rewCanon, t) && !containsTerm(ctx, t));
-    if (newTech.length) issues.push(`Bullet ${n}: introduces technologies not supported by the source (${newTech.join(", ")}).`);
-
-    const inflated = INFLATED_VERBS.filter((v) => {
-      if (!containsTerm(rewCanon, v)) return false;
-      const stem = v.length > 4 ? v.slice(0, -2) : v; // "managed" ~ "manage"/"managing"
-      return !new RegExp(`(?<![a-z])${escapeRe(stem)}`).test(origCanon);
-    });
-    if (inflated.length) issues.push(`Bullet ${n}: may exaggerate responsibility (${inflated.join(", ")}).`);
+    for (const f of checkBullet(b.original, b.rewritten, anonymizedResume)) issues.push(`Bullet ${i + 1}: ${f.message}`);
   });
 
   return issues;

@@ -1,0 +1,71 @@
+{
+  "experiment_id": "20261121-134248-smoke",
+  "name": "smoke",
+  "created_at": "2026-11-21T13:42:48.780Z",
+  "dataset": {
+    "id": "resumefit-synthetic",
+    "version": "1.0.0",
+    "sha256": "0bb78482bf6f6031eb79e27a4f956945b59840dcbfa18f91e425a88bd0aff3b2",
+    "review_status": "draft-pending-human-verification",
+    "case_ids": [
+      "TC001",
+      "TC021"
+    ]
+  },
+  "prompts": {
+    "v0": {
+      "id": "resumefit-v0-baseline",
+      "system_sha256": "a4892333f49b69a10af62d146e091b12428f750d41bdd184d77898ba25646f68"
+    },
+    "v1": {
+      "id": "resumefit-v1-role-rubric",
+      "system_sha256": "bfe41620d6e36a9bdcc59676db0275b0375e138b72b9d42f984c55686fd8d378"
+    },
+    "v2": {
+      "id": "resumefit-v2-fewshot-grounded",
+      "system_sha256": "e7368fc98b00be24cf797e1f83c9455e29d2296c315711eaa084e0cddc7c8039"
+    }
+  },
+  "models": [
+    {
+      "name": "gemini:gemini-3.5-flash",
+      "generation_config": {
+        "temperature": 0.2,
+        "responseMimeType": "application/json",
+        "structuredOutput": "responseJsonSchema (native, schema-enforced)",
+        "thinkingLevel": "LOW",
+        "timeoutMs": 120000,
+        "transientRetries": 2
+      }
+    }
+  ],
+  "skipped_models": [],
+  "rubric": {
+    "version": "proposed-v1 (provisional, pending faculty approval)",
+    "maxima": {
+      "technical_skill_alignment": 40,
+      "experience_project_relevance": 25,
+      "education_qualifications": 15,
+      "role_responsibility_alignment": 15,
+      "additional_strengths": 5
+    }
+  },
+  "repeats": 1,
+  "concurrency": 2,
+  "retries": 1,
+  "total_jobs": 6,
+  "git": {
+    "commit": "0b39861f65aa51e837c137fadef7561023f7592b",
+    "dirty": true
+  },
+  "runtime": {
+    "node": "v25.1.0",
+    "platform": "darwin"
+  },
+  "pricing": null,
+  "notes": [
+    "Each record is the FIRST raw model response; the production corrective retry is not applied.",
+    "first_pass_accepted = response would pass production schema + score + grounding checks without a retry.",
+    "Reference score ranges and ground truth are human-defined evaluation labels, not hiring outcomes."
+  ]
+}

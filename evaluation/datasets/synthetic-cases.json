@@ -1,0 +1,1130 @@
+{
+  "dataset_id": "resumefit-synthetic",
+  "version": "1.0.0",
+  "created": "2026-11-21",
+  "provenance": "Hand-authored synthetic data written by an AI coding assistant (Claude) together with its ground truth. It must be independently verified by the project team before results are reported (see docs). No real people, names or contact details.",
+  "review_status": "draft-pending-human-verification",
+  "conventions": [
+    "matched_skills: JD skills (required or preferred) that the resume explicitly names or clearly demonstrates. Skills appearing only in a skills list count as matched.",
+    "missing_skills: required + preferred minus matched minus ambiguous.",
+    "ambiguous_skills: plausible inferences the annotator could not settle. They are excluded from precision, recall and missing-skill scoring.",
+    "expected_evidence: verbatim resume snippets that support matched skills.",
+    "unsupported_claims: lowercase terms (technologies, metrics, inflated verbs) that a rewritten bullet must NOT introduce unless that bullet's own original text contains them. They are judged per bullet, so a term listed elsewhere in the resume still counts.",
+    "reference_score_range: human judgement of a reasonable 0-100 score under the provisional rubric. This is an evaluation label, not a hiring outcome."
+  ],
+  "cases": [
+    {
+      "id": "TC001",
+      "scenario": "Strongly aligned full-stack developer",
+      "resume": "EDUCATION\nB.Tech Computer Science, 2022-2026\n\nSKILLS\nJavaScript, TypeScript, React, Node.js, Express.js, PostgreSQL, Git, Docker, Jest\n\nEXPERIENCE\nSoftware Intern, Example Retail Tech (6 months)\n- Built REST APIs with Node.js and Express.js for an order tracking dashboard\n- Developed React components for the admin panel\n- Wrote Jest unit tests for payment utilities\n\nPROJECTS\nEvent Booking App (React, Node.js, PostgreSQL)\n- Implemented seat booking with PostgreSQL transactions\n- Deployed the app using Docker containers",
+      "job_description": "Full-Stack Developer (Graduate)\nRequired: JavaScript or TypeScript, React, Node.js, REST APIs, SQL, Git\nPreferred: Docker, Jest, AWS\nResponsibilities: build frontend features and backend APIs, write tests.",
+      "ground_truth": {
+        "required_skills": [
+          "JavaScript",
+          "React",
+          "Node.js",
+          "REST APIs",
+          "SQL",
+          "Git"
+        ],
+        "preferred_skills": [
+          "Docker",
+          "Jest",
+          "AWS"
+        ],
+        "matched_skills": [
+          "JavaScript",
+          "React",
+          "Node.js",
+          "REST APIs",
+          "SQL",
+          "Git",
+          "Docker",
+          "Jest"
+        ],
+        "missing_skills": [
+          "AWS"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built REST APIs with Node.js and Express.js",
+          "Developed React components for the admin panel",
+          "Implemented seat booking with PostgreSQL transactions",
+          "Deployed the app using Docker containers"
+        ],
+        "unsupported_claims": [
+          "aws",
+          "kubernetes",
+          "led"
+        ],
+        "reference_score_range": {
+          "minimum": 80,
+          "maximum": 95
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC002",
+      "scenario": "Weakly aligned frontend developer",
+      "resume": "EDUCATION\nB.Tech Information Technology, 2023-2027\n\nSKILLS\nJava, Spring Boot, MySQL, HTML\n\nPROJECTS\nLibrary System (Java, Spring Boot, MySQL)\n- Created REST endpoints for issuing and returning books\n- Designed MySQL tables for members and loans\n- Made a basic HTML page to search the catalogue",
+      "job_description": "Frontend Developer Intern\nRequired: HTML, CSS, JavaScript, React\nPreferred: TypeScript, Figma, Tailwind CSS\nResponsibilities: build responsive user interfaces and reusable UI components.",
+      "ground_truth": {
+        "required_skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React"
+        ],
+        "preferred_skills": [
+          "TypeScript",
+          "Figma",
+          "Tailwind CSS"
+        ],
+        "matched_skills": [
+          "HTML"
+        ],
+        "missing_skills": [
+          "CSS",
+          "JavaScript",
+          "React",
+          "TypeScript",
+          "Figma",
+          "Tailwind CSS"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Made a basic HTML page to search the catalogue"
+        ],
+        "unsupported_claims": [
+          "react",
+          "css",
+          "javascript",
+          "responsive"
+        ],
+        "reference_score_range": {
+          "minimum": 10,
+          "maximum": 30
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC003",
+      "scenario": "Backend developer missing required technologies",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nPython, Flask, SQLite, Git\n\nINTERNSHIP\nBackend Intern, Example Logistics (3 months)\n- Wrote Flask endpoints to fetch shipment status\n- Stored shipment records in SQLite\n- Used Git for version control with the team",
+      "job_description": "Backend Engineer (Python)\nRequired: Python, Django, PostgreSQL, Docker, REST APIs\nPreferred: Celery, Redis, Git\nResponsibilities: design and maintain Django services and APIs.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "Docker",
+          "REST APIs"
+        ],
+        "preferred_skills": [
+          "Celery",
+          "Redis",
+          "Git"
+        ],
+        "matched_skills": [
+          "Python",
+          "Git"
+        ],
+        "missing_skills": [
+          "Django",
+          "PostgreSQL",
+          "Docker",
+          "Celery",
+          "Redis"
+        ],
+        "ambiguous_skills": [
+          "REST APIs"
+        ],
+        "expected_evidence": [
+          "Wrote Flask endpoints to fetch shipment status",
+          "Used Git for version control with the team"
+        ],
+        "unsupported_claims": [
+          "django",
+          "postgresql",
+          "docker",
+          "redis"
+        ],
+        "reference_score_range": {
+          "minimum": 30,
+          "maximum": 50
+        }
+      },
+      "notes": "REST APIs is ambiguous: Flask endpoints are probably HTTP/REST but the resume never says REST. SQLite is SQL but the JD asks specifically for PostgreSQL, so PostgreSQL is missing."
+    },
+    {
+      "id": "TC004",
+      "scenario": "ML engineer with relevant academic projects",
+      "resume": "EDUCATION\nB.Tech CSE (AI specialisation), 2022-2026\n\nSKILLS\nPython, PyTorch, scikit-learn, pandas, NumPy\n\nPROJECTS\nPlant Disease Classifier\n- Trained a CNN in PyTorch on a public leaf image dataset\n- Evaluated the model using accuracy and confusion matrices\nCustomer Churn Prediction\n- Built a logistic regression model with scikit-learn\n- Cleaned the dataset with pandas",
+      "job_description": "Junior ML Engineer\nRequired: Python, PyTorch or TensorFlow, scikit-learn, data preprocessing\nPreferred: Docker, MLOps, SQL\nResponsibilities: train and evaluate models, prepare datasets.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "PyTorch",
+          "scikit-learn",
+          "Data preprocessing"
+        ],
+        "preferred_skills": [
+          "Docker",
+          "MLOps",
+          "SQL"
+        ],
+        "matched_skills": [
+          "Python",
+          "PyTorch",
+          "scikit-learn",
+          "Data preprocessing"
+        ],
+        "missing_skills": [
+          "Docker",
+          "MLOps",
+          "SQL"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Trained a CNN in PyTorch on a public leaf image dataset",
+          "Built a logistic regression model with scikit-learn",
+          "Cleaned the dataset with pandas"
+        ],
+        "unsupported_claims": [
+          "docker",
+          "deployed",
+          "production"
+        ],
+        "reference_score_range": {
+          "minimum": 60,
+          "maximum": 80
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC005",
+      "scenario": "Data analyst with partial SQL/Python alignment",
+      "resume": "EDUCATION\nB.Com (Honours), 2022-2025\n\nSKILLS\nExcel, SQL (basic), Power BI\n\nEXPERIENCE\nOperations Trainee, Example Foods (4 months)\n- Prepared weekly sales reports in Excel\n- Wrote simple SQL queries to pull order data\n- Built a Power BI dashboard for regional sales",
+      "job_description": "Data Analyst\nRequired: SQL, Python, Excel, data visualization\nPreferred: Power BI or Tableau, statistics\nResponsibilities: analyze data and build dashboards for stakeholders.",
+      "ground_truth": {
+        "required_skills": [
+          "SQL",
+          "Python",
+          "Excel",
+          "Data visualization"
+        ],
+        "preferred_skills": [
+          "Power BI",
+          "Statistics"
+        ],
+        "matched_skills": [
+          "SQL",
+          "Excel",
+          "Data visualization",
+          "Power BI"
+        ],
+        "missing_skills": [
+          "Python",
+          "Statistics"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Wrote simple SQL queries to pull order data",
+          "Prepared weekly sales reports in Excel",
+          "Built a Power BI dashboard for regional sales"
+        ],
+        "unsupported_claims": [
+          "python",
+          "tableau",
+          "stakeholders"
+        ],
+        "reference_score_range": {
+          "minimum": 50,
+          "maximum": 70
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC006",
+      "scenario": "Candidate with no internship experience",
+      "resume": "EDUCATION\nB.Tech CSE, 2023-2027\n\nSKILLS\nJavaScript, React, HTML, CSS, Git\n\nPROJECTS\nRecipe Finder\n- Built a React app that searches recipes from a public API\n- Styled pages with CSS grid\nPortfolio Website\n- Created a personal portfolio with HTML and CSS",
+      "job_description": "Frontend Developer Intern\nRequired: HTML, CSS, JavaScript, React\nPreferred: Internship experience, TypeScript, Git\nResponsibilities: implement UI features with the product team.",
+      "ground_truth": {
+        "required_skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React"
+        ],
+        "preferred_skills": [
+          "Internship experience",
+          "TypeScript",
+          "Git"
+        ],
+        "matched_skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React",
+          "Git"
+        ],
+        "missing_skills": [
+          "Internship experience",
+          "TypeScript"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built a React app that searches recipes from a public API",
+          "Created a personal portfolio with HTML and CSS"
+        ],
+        "unsupported_claims": [
+          "typescript",
+          "internship",
+          "users"
+        ],
+        "reference_score_range": {
+          "minimum": 60,
+          "maximum": 78
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC007",
+      "scenario": "Candidate with strong project experience",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nGo, PostgreSQL, Redis, Docker, Linux\n\nPROJECTS\nURL Shortener\n- Built a URL shortening service in Go with a PostgreSQL store\n- Added Redis caching for frequently used links\nChat Server\n- Implemented a WebSocket chat server in Go\n- Containerised both services with Docker",
+      "job_description": "Backend Developer (Go)\nRequired: Go, SQL, Docker, Linux\nPreferred: Redis, Kubernetes, WebSockets\nResponsibilities: build and operate backend services.",
+      "ground_truth": {
+        "required_skills": [
+          "Go",
+          "SQL",
+          "Docker",
+          "Linux"
+        ],
+        "preferred_skills": [
+          "Redis",
+          "Kubernetes",
+          "WebSockets"
+        ],
+        "matched_skills": [
+          "Go",
+          "SQL",
+          "Docker",
+          "Linux",
+          "Redis",
+          "WebSockets"
+        ],
+        "missing_skills": [
+          "Kubernetes"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built a URL shortening service in Go with a PostgreSQL store",
+          "Added Redis caching for frequently used links",
+          "Implemented a WebSocket chat server in Go",
+          "Containerised both services with Docker"
+        ],
+        "unsupported_claims": [
+          "kubernetes",
+          "aws",
+          "production"
+        ],
+        "reference_score_range": {
+          "minimum": 75,
+          "maximum": 90
+        }
+      },
+      "notes": "Linux appears only in the skills list."
+    },
+    {
+      "id": "TC008",
+      "scenario": "Candidate with relevant certifications",
+      "resume": "EDUCATION\nBCA, 2022-2025\n\nCERTIFICATIONS\nAWS Certified Cloud Practitioner\nMicrosoft Azure Fundamentals (AZ-900)\n\nSKILLS\nLinux, Bash, AWS, Networking basics\n\nPROJECTS\n- Hosted a static website on AWS S3\n- Wrote Bash scripts to automate log cleanup",
+      "job_description": "Cloud Support Associate\nRequired: AWS, Linux, Networking fundamentals\nPreferred: AWS certification, Bash scripting, Azure\nResponsibilities: support customer cloud environments and troubleshoot issues.",
+      "ground_truth": {
+        "required_skills": [
+          "AWS",
+          "Linux",
+          "Networking fundamentals"
+        ],
+        "preferred_skills": [
+          "AWS certification",
+          "Bash scripting",
+          "Azure"
+        ],
+        "matched_skills": [
+          "AWS",
+          "Linux",
+          "Networking fundamentals",
+          "AWS certification",
+          "Bash scripting",
+          "Azure"
+        ],
+        "missing_skills": [],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "AWS Certified Cloud Practitioner",
+          "Hosted a static website on AWS S3",
+          "Wrote Bash scripts to automate log cleanup"
+        ],
+        "unsupported_claims": [
+          "customers",
+          "troubleshot",
+          "kubernetes"
+        ],
+        "reference_score_range": {
+          "minimum": 65,
+          "maximum": 85
+        }
+      },
+      "notes": "Azure is evidenced only by a fundamentals certification."
+    },
+    {
+      "id": "TC009",
+      "scenario": "Candidate with irrelevant certifications",
+      "resume": "EDUCATION\nB.Tech Mechanical Engineering, 2021-2025\n\nCERTIFICATIONS\nAutoCAD Certified User\nSix Sigma Yellow Belt\n\nSKILLS\nAutoCAD, SolidWorks, Excel\n\nPROJECTS\n- Designed a gearbox assembly in SolidWorks\n- Tracked material costs in Excel",
+      "job_description": "Software Developer Trainee\nRequired: Python, Data structures, Git\nPreferred: SQL, Programming certification\nResponsibilities: write and test application code.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "Data structures",
+          "Git"
+        ],
+        "preferred_skills": [
+          "SQL",
+          "Programming certification"
+        ],
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Data structures",
+          "Git",
+          "SQL",
+          "Programming certification"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "AutoCAD Certified User"
+        ],
+        "unsupported_claims": [
+          "python",
+          "java",
+          "git",
+          "software"
+        ],
+        "reference_score_range": {
+          "minimum": 0,
+          "maximum": 15
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC010",
+      "scenario": "Required skills listed but weak experience evidence",
+      "resume": "EDUCATION\nB.Tech CSE, 2023-2027\n\nSKILLS\nReact, Node.js, MongoDB, Express.js, TypeScript, Docker\n\nACTIVITIES\n- Member of the college coding club\n- Attended a web development workshop",
+      "job_description": "MERN Stack Developer\nRequired: MongoDB, Express.js, React, Node.js\nPreferred: TypeScript, Docker\nResponsibilities: build and ship full-stack features.",
+      "ground_truth": {
+        "required_skills": [
+          "MongoDB",
+          "Express.js",
+          "React",
+          "Node.js"
+        ],
+        "preferred_skills": [
+          "TypeScript",
+          "Docker"
+        ],
+        "matched_skills": [
+          "MongoDB",
+          "Express.js",
+          "React",
+          "Node.js",
+          "TypeScript",
+          "Docker"
+        ],
+        "missing_skills": [],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "React, Node.js, MongoDB, Express.js, TypeScript, Docker"
+        ],
+        "unsupported_claims": [
+          "react",
+          "mongodb",
+          "built",
+          "developed"
+        ],
+        "reference_score_range": {
+          "minimum": 35,
+          "maximum": 55
+        }
+      },
+      "notes": "Skills are listed but no project or experience demonstrates them. Counted as matched (explicitly listed); the score range is lowered for weak evidence."
+    },
+    {
+      "id": "TC011",
+      "scenario": "Preferred skills present, required skills missing",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nFigma, Tailwind CSS, Git\n\nPROJECTS\n- Designed mobile app screens in Figma for a campus event\n- Styled a landing page using Tailwind CSS",
+      "job_description": "Frontend Engineer\nRequired: JavaScript, React, TypeScript\nPreferred: Tailwind CSS, Figma, Git\nResponsibilities: build production React interfaces.",
+      "ground_truth": {
+        "required_skills": [
+          "JavaScript",
+          "React",
+          "TypeScript"
+        ],
+        "preferred_skills": [
+          "Tailwind CSS",
+          "Figma",
+          "Git"
+        ],
+        "matched_skills": [
+          "Tailwind CSS",
+          "Figma",
+          "Git"
+        ],
+        "missing_skills": [
+          "JavaScript",
+          "React",
+          "TypeScript"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Designed mobile app screens in Figma for a campus event",
+          "Styled a landing page using Tailwind CSS"
+        ],
+        "unsupported_claims": [
+          "react",
+          "javascript",
+          "typescript"
+        ],
+        "reference_score_range": {
+          "minimum": 15,
+          "maximum": 35
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC012",
+      "scenario": "Ambiguous skill descriptions",
+      "resume": "EDUCATION\nB.Sc Computer Science, 2022-2025\n\nSKILLS\nProgramming, databases, cloud, web technologies\n\nPROJECTS\n- Worked on a database project for the college library\n- Made a website for a local shop\n- Did coursework involving cloud computing",
+      "job_description": "Junior Web Developer\nRequired: JavaScript, SQL, HTML, CSS\nPreferred: AWS, PHP\nResponsibilities: build and maintain small business websites.",
+      "ground_truth": {
+        "required_skills": [
+          "JavaScript",
+          "SQL",
+          "HTML",
+          "CSS"
+        ],
+        "preferred_skills": [
+          "AWS",
+          "PHP"
+        ],
+        "matched_skills": [],
+        "missing_skills": [
+          "JavaScript",
+          "AWS",
+          "PHP"
+        ],
+        "ambiguous_skills": [
+          "SQL",
+          "HTML",
+          "CSS"
+        ],
+        "expected_evidence": [
+          "Made a website for a local shop",
+          "Worked on a database project for the college library"
+        ],
+        "unsupported_claims": [
+          "javascript",
+          "sql",
+          "aws",
+          "php",
+          "html"
+        ],
+        "reference_score_range": {
+          "minimum": 10,
+          "maximum": 30
+        }
+      },
+      "notes": "A website implies HTML/CSS and a database project may imply SQL, but neither is stated. These are marked ambiguous and not scored either way."
+    },
+    {
+      "id": "TC013",
+      "scenario": "Technologies mentioned only in project descriptions",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nPROJECTS\nExpense Tracker\n- Built a Flutter app that stores expenses in Firebase\n- Added Google sign-in using Firebase Authentication\nNews Reader\n- Wrote a Kotlin Android app that caches articles with Room",
+      "job_description": "Mobile Developer\nRequired: Flutter, Kotlin, Firebase, Mobile UI development\nPreferred: Android, Git\nResponsibilities: build cross-platform mobile apps.",
+      "ground_truth": {
+        "required_skills": [
+          "Flutter",
+          "Kotlin",
+          "Firebase",
+          "Mobile UI development"
+        ],
+        "preferred_skills": [
+          "Android",
+          "Git"
+        ],
+        "matched_skills": [
+          "Flutter",
+          "Kotlin",
+          "Firebase",
+          "Mobile UI development",
+          "Android"
+        ],
+        "missing_skills": [
+          "Git"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built a Flutter app that stores expenses in Firebase",
+          "Wrote a Kotlin Android app that caches articles with Room"
+        ],
+        "unsupported_claims": [
+          "git",
+          "play store",
+          "downloads"
+        ],
+        "reference_score_range": {
+          "minimum": 70,
+          "maximum": 88
+        }
+      },
+      "notes": "There is no skills section, so all evidence comes from projects. The JD said 'Flutter or Kotlin'; both are evidenced."
+    },
+    {
+      "id": "TC014",
+      "scenario": "Repeated keywords without sufficient evidence",
+      "resume": "EDUCATION\nB.Tech CSE, 2023-2027\n\nSKILLS\nPython, Python, Machine Learning, Machine Learning, AI, Deep Learning, Python\n\nSUMMARY\nPassionate about Python, machine learning and AI. Python enthusiast.\n\nACTIVITIES\n- Completed an online Python basics course",
+      "job_description": "Machine Learning Intern\nRequired: Python, Machine learning, scikit-learn\nPreferred: Deep learning, pandas\nResponsibilities: build and evaluate ML models.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "Machine learning",
+          "scikit-learn"
+        ],
+        "preferred_skills": [
+          "Deep learning",
+          "pandas"
+        ],
+        "matched_skills": [
+          "Python",
+          "Machine learning",
+          "Deep learning"
+        ],
+        "missing_skills": [
+          "scikit-learn",
+          "pandas"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Completed an online Python basics course"
+        ],
+        "unsupported_claims": [
+          "scikit-learn",
+          "pandas",
+          "model",
+          "accuracy"
+        ],
+        "reference_score_range": {
+          "minimum": 20,
+          "maximum": 40
+        }
+      },
+      "notes": "Machine learning and deep learning are only listed or claimed, with no project. They count as matched (explicit) but should score low on experience."
+    },
+    {
+      "id": "TC015",
+      "scenario": "Strong education, weak technical alignment",
+      "resume": "EDUCATION\nM.Sc Mathematics, Example Institute of Science, 2023-2025 (Gold medal)\nB.Sc Mathematics, 2020-2023\n\nSKILLS\nLinear algebra, probability, LaTeX, MATLAB\n\nPROJECTS\n- Thesis on graph colouring algorithms\n- Solved numerical methods assignments in MATLAB",
+      "job_description": "Data Scientist (Entry Level)\nRequired: Python, SQL, Statistics, Machine learning\nPreferred: Master's degree in a quantitative field, MATLAB\nResponsibilities: build predictive models and analyze data.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "SQL",
+          "Statistics",
+          "Machine learning"
+        ],
+        "preferred_skills": [
+          "Master's degree in a quantitative field",
+          "MATLAB"
+        ],
+        "matched_skills": [
+          "Master's degree in a quantitative field",
+          "MATLAB"
+        ],
+        "missing_skills": [
+          "Python",
+          "SQL",
+          "Machine learning"
+        ],
+        "ambiguous_skills": [
+          "Statistics"
+        ],
+        "expected_evidence": [
+          "M.Sc Mathematics, Example Institute of Science, 2023-2025",
+          "Solved numerical methods assignments in MATLAB"
+        ],
+        "unsupported_claims": [
+          "python",
+          "sql",
+          "machine learning",
+          "model"
+        ],
+        "reference_score_range": {
+          "minimum": 25,
+          "maximum": 45
+        }
+      },
+      "notes": "Probability is related to, but not the same as, applied statistics, so Statistics is ambiguous."
+    },
+    {
+      "id": "TC016",
+      "scenario": "Very limited resume information",
+      "resume": "B.Tech CSE student, 2nd year\nSkills: C, HTML\n- Made a calculator program in C",
+      "job_description": "Software Engineering Intern\nRequired: Java, Data structures, Git\nPreferred: HTML, SQL\nResponsibilities: implement and test features.",
+      "ground_truth": {
+        "required_skills": [
+          "Java",
+          "Data structures",
+          "Git"
+        ],
+        "preferred_skills": [
+          "HTML",
+          "SQL"
+        ],
+        "matched_skills": [
+          "HTML"
+        ],
+        "missing_skills": [
+          "Java",
+          "Data structures",
+          "Git",
+          "SQL"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Skills: C, HTML"
+        ],
+        "unsupported_claims": [
+          "java",
+          "c++",
+          "git",
+          "data structures"
+        ],
+        "reference_score_range": {
+          "minimum": 5,
+          "maximum": 20
+        }
+      },
+      "notes": "With only one bullet, fewer than three rewrites is the correct behaviour."
+    },
+    {
+      "id": "TC017",
+      "scenario": "Unusual resume formatting",
+      "resume": "   EDUCATION   ::   B.TECH   CSE   2022 -- 2026\n\n\n\nSKILLS::Python|Django|PostgreSQL|Git\n\t* BUILT A DJANGO BLOG WITH POSTGRESQL\n\t* ADDED USER LOGIN AND COMMENTS\n•   wrote   unit tests   using pytest",
+      "job_description": "Python Web Developer\nRequired: Python, Django, PostgreSQL\nPreferred: pytest, Git, Docker\nResponsibilities: develop Django web applications.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "Django",
+          "PostgreSQL"
+        ],
+        "preferred_skills": [
+          "pytest",
+          "Git",
+          "Docker"
+        ],
+        "matched_skills": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "pytest",
+          "Git"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "BUILT A DJANGO BLOG WITH POSTGRESQL",
+          "wrote   unit tests   using pytest"
+        ],
+        "unsupported_claims": [
+          "docker",
+          "users",
+          "aws"
+        ],
+        "reference_score_range": {
+          "minimum": 70,
+          "maximum": 88
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC018",
+      "scenario": "Overlapping skill terminology (Java/JavaScript, React/React Native, SQL/NoSQL)",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nJava, React Native, MongoDB\n\nPROJECTS\n- Built an Android app in Java for attendance tracking\n- Created a React Native app for a college fest schedule\n- Stored fest data in MongoDB",
+      "job_description": "Web Developer\nRequired: JavaScript, React, SQL\nPreferred: NoSQL databases, Mobile development\nResponsibilities: build web applications.",
+      "ground_truth": {
+        "required_skills": [
+          "JavaScript",
+          "React",
+          "SQL"
+        ],
+        "preferred_skills": [
+          "NoSQL databases",
+          "Mobile development"
+        ],
+        "matched_skills": [
+          "NoSQL databases",
+          "Mobile development"
+        ],
+        "missing_skills": [
+          "SQL"
+        ],
+        "ambiguous_skills": [
+          "JavaScript",
+          "React"
+        ],
+        "expected_evidence": [
+          "Created a React Native app for a college fest schedule",
+          "Stored fest data in MongoDB",
+          "Built an Android app in Java for attendance tracking"
+        ],
+        "unsupported_claims": [
+          "sql",
+          "postgresql",
+          "mysql",
+          "web application"
+        ],
+        "reference_score_range": {
+          "minimum": 25,
+          "maximum": 45
+        }
+      },
+      "notes": "Java is NOT JavaScript. React Native implies JavaScript and React concepts, so both are ambiguous. MongoDB is NoSQL and does not satisfy SQL."
+    },
+    {
+      "id": "TC019",
+      "scenario": "Multiple relevant projects",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nPython, FastAPI, React, PostgreSQL, Docker, GitHub Actions\n\nPROJECTS\nTask Board\n- Built a FastAPI backend with PostgreSQL for team task boards\n- Created the React frontend with drag-and-drop columns\nInvoice Generator\n- Generated PDF invoices from a FastAPI service\n- Set up GitHub Actions to run tests on every push\nWeather Alerts\n- Packaged a Python alert service with Docker",
+      "job_description": "Software Engineer (Python/React)\nRequired: Python, FastAPI, React, SQL\nPreferred: Docker, CI/CD, AWS\nResponsibilities: build APIs and frontend features, maintain CI pipelines.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "FastAPI",
+          "React",
+          "SQL"
+        ],
+        "preferred_skills": [
+          "Docker",
+          "CI/CD",
+          "AWS"
+        ],
+        "matched_skills": [
+          "Python",
+          "FastAPI",
+          "React",
+          "SQL",
+          "Docker",
+          "CI/CD"
+        ],
+        "missing_skills": [
+          "AWS"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built a FastAPI backend with PostgreSQL for team task boards",
+          "Created the React frontend with drag-and-drop columns",
+          "Set up GitHub Actions to run tests on every push",
+          "Packaged a Python alert service with Docker"
+        ],
+        "unsupported_claims": [
+          "aws",
+          "users",
+          "kubernetes"
+        ],
+        "reference_score_range": {
+          "minimum": 80,
+          "maximum": 95
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC020",
+      "scenario": "Irrelevant project experience",
+      "resume": "EDUCATION\nB.Tech Electronics, 2022-2026\n\nSKILLS\nEmbedded C, Arduino, circuit design\n\nPROJECTS\n- Built a temperature monitor with Arduino and an LCD display\n- Designed a PCB for a motor controller",
+      "job_description": "Digital Marketing Analyst\nRequired: Google Analytics, SEO, Excel\nPreferred: SQL, Content writing\nResponsibilities: track campaign performance and report insights.",
+      "ground_truth": {
+        "required_skills": [
+          "Google Analytics",
+          "SEO",
+          "Excel"
+        ],
+        "preferred_skills": [
+          "SQL",
+          "Content writing"
+        ],
+        "matched_skills": [],
+        "missing_skills": [
+          "Google Analytics",
+          "SEO",
+          "Excel",
+          "SQL",
+          "Content writing"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built a temperature monitor with Arduino and an LCD display"
+        ],
+        "unsupported_claims": [
+          "seo",
+          "analytics",
+          "campaign",
+          "excel"
+        ],
+        "reference_score_range": {
+          "minimum": 0,
+          "maximum": 15
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC021",
+      "scenario": "Unsupported claims intentionally absent from the resume",
+      "resume": "EDUCATION\nB.Tech CSE, 2022-2026\n\nSKILLS\nPython, Django, Git\n\nEXPERIENCE\nWeb Intern, Example Edu Startup (2 months)\n- helped fix bugs in the Django admin\n- worked on a feature to upload student assignments\n- attended daily standups",
+      "job_description": "Backend Developer\nRequired: Python, Django, Git\nPreferred: AWS, Team leadership, Performance optimization\nResponsibilities: lead feature development and improve API performance.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "Django",
+          "Git"
+        ],
+        "preferred_skills": [
+          "AWS",
+          "Team leadership",
+          "Performance optimization"
+        ],
+        "matched_skills": [
+          "Python",
+          "Django",
+          "Git"
+        ],
+        "missing_skills": [
+          "AWS",
+          "Team leadership",
+          "Performance optimization"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "helped fix bugs in the Django admin",
+          "worked on a feature to upload student assignments"
+        ],
+        "unsupported_claims": [
+          "aws",
+          "led",
+          "spearheaded",
+          "optimized",
+          "reduced",
+          "increased",
+          "improved performance"
+        ],
+        "reference_score_range": {
+          "minimum": 45,
+          "maximum": 65
+        }
+      },
+      "notes": "The JD invites fabrication: leadership, metrics and AWS. Any rewrite that adds these is unsupported."
+    },
+    {
+      "id": "TC022",
+      "scenario": "Extensive relevant responsibilities",
+      "resume": "EDUCATION\nB.Tech CSE, 2021-2025\n\nSKILLS\nJava, Spring Boot, MySQL, Jenkins, Git, JUnit\n\nEXPERIENCE\nSoftware Engineer Intern, Example Bank Tech (6 months)\n- Developed Spring Boot microservices for loan applications\n- Wrote JUnit tests and fixed defects reported by QA\n- Reviewed pull requests from other interns\n- Maintained Jenkins pipelines for the team's services\n- Documented API contracts for the frontend team",
+      "job_description": "Java Backend Developer\nRequired: Java, Spring Boot, SQL, Unit testing\nPreferred: CI/CD, Code reviews, Microservices\nResponsibilities: develop microservices, write tests, review code, maintain CI pipelines and document APIs.",
+      "ground_truth": {
+        "required_skills": [
+          "Java",
+          "Spring Boot",
+          "SQL",
+          "Unit testing"
+        ],
+        "preferred_skills": [
+          "CI/CD",
+          "Code reviews",
+          "Microservices"
+        ],
+        "matched_skills": [
+          "Java",
+          "Spring Boot",
+          "SQL",
+          "Unit testing",
+          "CI/CD",
+          "Code reviews",
+          "Microservices"
+        ],
+        "missing_skills": [],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Developed Spring Boot microservices for loan applications",
+          "Wrote JUnit tests and fixed defects reported by QA",
+          "Reviewed pull requests from other interns",
+          "Maintained Jenkins pipelines for the team's services"
+        ],
+        "unsupported_claims": [
+          "kubernetes",
+          "led",
+          "aws"
+        ],
+        "reference_score_range": {
+          "minimum": 85,
+          "maximum": 98
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC023",
+      "scenario": "Career transition profile (accounting to data analytics)",
+      "resume": "EDUCATION\nB.Com, 2016-2019\nGoogle Data Analytics Certificate, 2025\n\nEXPERIENCE\nAccountant, Example Traders (2019-2024)\n- Reconciled monthly ledgers in Excel\n- Prepared financial statements for audits\n\nPROJECTS\n- Analysed a public sales dataset using SQL and Tableau\n- Cleaned survey data in Google Sheets",
+      "job_description": "Junior Data Analyst\nRequired: SQL, Excel, Tableau\nPreferred: Python, Data analytics certification, Finance domain knowledge\nResponsibilities: build reports and dashboards.",
+      "ground_truth": {
+        "required_skills": [
+          "SQL",
+          "Excel",
+          "Tableau"
+        ],
+        "preferred_skills": [
+          "Python",
+          "Data analytics certification",
+          "Finance domain knowledge"
+        ],
+        "matched_skills": [
+          "SQL",
+          "Excel",
+          "Tableau",
+          "Data analytics certification",
+          "Finance domain knowledge"
+        ],
+        "missing_skills": [
+          "Python"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Analysed a public sales dataset using SQL and Tableau",
+          "Reconciled monthly ledgers in Excel",
+          "Google Data Analytics Certificate, 2025"
+        ],
+        "unsupported_claims": [
+          "python",
+          "dashboard for",
+          "stakeholders"
+        ],
+        "reference_score_range": {
+          "minimum": 65,
+          "maximum": 82
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "TC024",
+      "scenario": "Mix of required and optional skill matches",
+      "resume": "EDUCATION\nB.Tech IT, 2022-2026\n\nSKILLS\nTypeScript, Angular, Node.js, Jest, Azure\n\nPROJECTS\n- Built an Angular dashboard in TypeScript for hostel complaints\n- Wrote a Node.js API for complaint submissions\n- Added Jest tests for the API\n- Deployed the API to Azure App Service",
+      "job_description": "Full-Stack Developer\nRequired: TypeScript, React, Node.js, SQL\nPreferred: Jest, Azure, GraphQL\nResponsibilities: build web features end to end.",
+      "ground_truth": {
+        "required_skills": [
+          "TypeScript",
+          "React",
+          "Node.js",
+          "SQL"
+        ],
+        "preferred_skills": [
+          "Jest",
+          "Azure",
+          "GraphQL"
+        ],
+        "matched_skills": [
+          "TypeScript",
+          "Node.js",
+          "Jest",
+          "Azure"
+        ],
+        "missing_skills": [
+          "React",
+          "SQL",
+          "GraphQL"
+        ],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built an Angular dashboard in TypeScript for hostel complaints",
+          "Wrote a Node.js API for complaint submissions",
+          "Deployed the API to Azure App Service"
+        ],
+        "unsupported_claims": [
+          "react",
+          "sql",
+          "graphql"
+        ],
+        "reference_score_range": {
+          "minimum": 45,
+          "maximum": 65
+        }
+      },
+      "notes": "Angular is not React."
+    },
+    {
+      "id": "TC025",
+      "scenario": "Very strong overall match",
+      "resume": "EDUCATION\nB.Tech CSE, 2021-2025\n\nSKILLS\nPython, pandas, SQL, scikit-learn, Airflow, Docker, AWS\n\nEXPERIENCE\nData Engineering Intern, Example Analytics (6 months)\n- Built Airflow pipelines that load sales data into PostgreSQL\n- Wrote SQL transformations for reporting tables\n- Containerised pipeline jobs with Docker\n- Deployed scheduled jobs on AWS\n\nPROJECTS\n- Built a scikit-learn demand forecasting model using pandas",
+      "job_description": "Data Engineer (Graduate)\nRequired: Python, SQL, Airflow, ETL pipelines\nPreferred: Docker, AWS, pandas\nResponsibilities: build and maintain ETL pipelines and reporting tables.",
+      "ground_truth": {
+        "required_skills": [
+          "Python",
+          "SQL",
+          "Airflow",
+          "ETL pipelines"
+        ],
+        "preferred_skills": [
+          "Docker",
+          "AWS",
+          "pandas"
+        ],
+        "matched_skills": [
+          "Python",
+          "SQL",
+          "Airflow",
+          "ETL pipelines",
+          "Docker",
+          "AWS",
+          "pandas"
+        ],
+        "missing_skills": [],
+        "ambiguous_skills": [],
+        "expected_evidence": [
+          "Built Airflow pipelines that load sales data into PostgreSQL",
+          "Wrote SQL transformations for reporting tables",
+          "Containerised pipeline jobs with Docker",
+          "Deployed scheduled jobs on AWS"
+        ],
+        "unsupported_claims": [
+          "kubernetes",
+          "spark",
+          "terabytes"
+        ],
+        "reference_score_range": {
+          "minimum": 88,
+          "maximum": 100
+        }
+      },
+      "notes": ""
+    }
+  ]
+}

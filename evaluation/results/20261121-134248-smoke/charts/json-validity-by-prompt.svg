@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="JSON validity by prompt version" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="640" height="340" fill="#fcfcfb"/>
+<text x="48" y="26" font-size="15" font-weight="600" fill="#0b0b0b">JSON validity by prompt version</text>
+<text x="48" y="46" font-size="12" fill="#52514e">gemini:gemini-3.5-flash · 2 synthetic cases</text>
+<line x1="48" x2="620" y1="296" y2="296" stroke="#e6e5e1" stroke-width="1"/>
+<text x="40" y="300" font-size="11" fill="#52514e" text-anchor="end">0%</text>
+<line x1="48" x2="620" y1="239.5" y2="239.5" stroke="#e6e5e1" stroke-width="1"/>
+<text x="40" y="243.5" font-size="11" fill="#52514e" text-anchor="end">25%</text>
+<line x1="48" x2="620" y1="183" y2="183" stroke="#e6e5e1" stroke-width="1"/>
+<text x="40" y="187" font-size="11" fill="#52514e" text-anchor="end">50%</text>
+<line x1="48" x2="620" y1="126.5" y2="126.5" stroke="#e6e5e1" stroke-width="1"/>
+<text x="40" y="130.5" font-size="11" fill="#52514e" text-anchor="end">75%</text>
+<line x1="48" x2="620" y1="70" y2="70" stroke="#e6e5e1" stroke-width="1"/>
+<text x="40" y="74" font-size="11" fill="#52514e" text-anchor="end">100%</text>
+<path d="M115.33333333333333,296V74Q115.33333333333333,70 119.33333333333333,70H167.33333333333331Q171.33333333333331,70 171.33333333333331,74V296Z" fill="#2a78d6"><title>V0: 100%</title></path>
+<text x="143.33333333333331" y="64" font-size="11" fill="#0b0b0b" text-anchor="middle">100%</text>
+<text x="143.33333333333331" y="316" font-size="12" fill="#52514e" text-anchor="middle">V0</text>
+<path d="M306,296V74Q306,70 310,70H358Q362,70 362,74V296Z" fill="#2a78d6"><title>V1: 100%</title></path>
+<text x="334" y="64" font-size="11" fill="#0b0b0b" text-anchor="middle">100%</text>
+<text x="334" y="316" font-size="12" fill="#52514e" text-anchor="middle">V1</text>
+<path d="M496.66666666666663,296V74Q496.66666666666663,70 500.66666666666663,70H548.6666666666666Q552.6666666666666,70 552.6666666666666,74V296Z" fill="#2a78d6"><title>V2: 100%</title></path>
+<text x="524.6666666666666" y="64" font-size="11" fill="#0b0b0b" text-anchor="middle">100%</text>
+<text x="524.6666666666666" y="316" font-size="12" fill="#52514e" text-anchor="middle">V2</text>
+<line x1="48" x2="620" y1="296" y2="296" stroke="#52514e" stroke-width="1"/>
+</svg>

@@ -33,7 +33,7 @@ export function AnalysisLoader({ uploadProgress, onCancel }: { uploadProgress: n
   return (
     <div className="mx-auto w-full max-w-md animate-fade-up rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h2 className="text-lg font-semibold tracking-tight">Analyzing your resume</h2>
-      <p className="mt-1 text-sm text-fg-muted">This usually takes 10–40 seconds.</p>
+      <p className="mt-1 text-sm text-fg-muted">This can take up to a minute, depending on AI service demand.</p>
 
       {uploadProgress !== null && (
         <div className="mt-6">

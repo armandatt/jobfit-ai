@@ -8,7 +8,11 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "evaluate": "tsx evaluation/cli.ts run",
+    "evaluate:report": "tsx evaluation/cli.ts report",
+    "evaluate:validate": "tsx evaluation/cli.ts validate",
+    "evaluate:list": "tsx evaluation/cli.ts list"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -34,6 +38,7 @@
     "jszip": "^3.10.2",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.1"
   }

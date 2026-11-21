@@ -1,0 +1,7 @@
+test_case_id,scenario,model,prompt_version,ref_min,ref_max,mean_score,skill_f1,flagged_bullets,valid_runs
+TC001,Strongly aligned full-stack developer,gemini:gemini-3.5-flash,v0,80,95,92,0.9411764705882353,1,1
+TC001,Strongly aligned full-stack developer,gemini:gemini-3.5-flash,v1,80,95,96,1,0,1
+TC001,Strongly aligned full-stack developer,gemini:gemini-3.5-flash,v2,80,95,91,0.9411764705882353,0,1
+TC021,Unsupported claims intentionally absent from the resume,gemini:gemini-3.5-flash,v0,45,65,63,1,0,1
+TC021,Unsupported claims intentionally absent from the resume,gemini:gemini-3.5-flash,v1,45,65,75,1,0,1
+TC021,Unsupported claims intentionally absent from the resume,gemini:gemini-3.5-flash,v2,45,65,70,1,0,1
