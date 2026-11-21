@@ -114,7 +114,7 @@ describe("AnalyzeWorkspace", () => {
 
   it("shows the loader, sends a file request once, then navigates to results", async () => {
     let resolve!: (r: AnalysisResponse) => void;
-    const submit = vi.fn((_input: unknown, _opts?: unknown) => new Promise<AnalysisResponse>((r) => (resolve = r)));
+    const submit = vi.fn<(input: unknown, opts?: unknown) => Promise<AnalysisResponse>>(() => new Promise((r) => (resolve = r)));
     render(<AnalysisProvider><AnalyzeWorkspace submit={submit} /></AnalysisProvider>);
     await fillAndSubmit();
     expect(screen.getByText("Analyzing your resume")).toBeTruthy();
