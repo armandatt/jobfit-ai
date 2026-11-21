@@ -1,3 +1,5 @@
+import type { DocumentErrorCode } from "@/lib/documents/errors";
+
 export type { AnalysisResult, ModelAnalysis } from "@/lib/validation/analysis.schema";
 export type { AnalyzeRequest } from "@/lib/validation/request.schema";
 export type { PromptVersion } from "@/lib/prompts/prompt-types";
@@ -17,6 +19,7 @@ export interface AnalysisMetadata {
 }
 
 export type AnalyzeErrorCode =
+  | DocumentErrorCode
   | "INVALID_INPUT"
   | "PAYLOAD_TOO_LARGE"
   | "CONFIG_ERROR"

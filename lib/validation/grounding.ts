@@ -4,21 +4,8 @@
  * cannot guarantee factual correctness — it is a safety net, not proof.
  */
 import { canonical } from "@/lib/preprocessing/normalize";
+import { TECH_TERMS } from "@/lib/preprocessing/tech-terms";
 import type { ModelAnalysis } from "./analysis.schema";
-
-const TECH_TERMS = [
-  "javascript", "typescript", "python", "java", "c++", "c#", "kotlin", "swift", "rust", "golang", "ruby", "php",
-  "scala", "dart", "matlab", "html", "css", "sass", "tailwind", "bootstrap", "react", "react native", "next.js",
-  "nextjs", "angular", "vue", "svelte", "redux", "node.js", "nodejs", "express.js", "expressjs", "nestjs",
-  "django", "flask", "fastapi", "spring", "spring boot", ".net", "asp.net", "laravel", "rails", "flutter",
-  "graphql", "rest", "grpc", "websocket", "websockets", "sql", "mysql", "postgresql", "postgres", "sqlite",
-  "mongodb", "redis", "firebase", "supabase", "dynamodb", "cassandra", "elasticsearch", "kafka", "rabbitmq",
-  "docker", "kubernetes", "k8s", "terraform", "ansible", "jenkins", "github actions", "gitlab ci", "ci/cd",
-  "aws", "azure", "gcp", "google cloud", "heroku", "vercel", "netlify", "linux", "git", "jest", "mocha",
-  "cypress", "playwright", "selenium", "pytest", "junit", "tensorflow", "pytorch", "keras", "scikit-learn",
-  "sklearn", "pandas", "numpy", "opencv", "hadoop", "spark", "tableau", "power bi", "figma", "llm", "openai",
-  "gemini", "langchain", "nlp", "machine learning", "deep learning", "microservices", "oauth", "jwt",
-];
 
 const INFLATED_VERBS = [
   "led", "lead", "spearheaded", "headed", "managed", "owned", "architected", "directed", "pioneered",

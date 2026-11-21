@@ -85,7 +85,7 @@ export async function analyzeResume(input: unknown, client: ModelClient): Promis
 
   // PII is removed BEFORE anything leaves the server.
   const resume = anonymize(normalizeText(resumeText));
-  const jd = anonymize(normalizeText(jobDescription));
+  const jd = anonymize(normalizeText(jobDescription), { detectName: false });
   const redactions: Record<string, number> = { ...resume.redactions };
   for (const [k, v] of Object.entries(jd.redactions)) redactions[k] = (redactions[k] ?? 0) + v;
 
