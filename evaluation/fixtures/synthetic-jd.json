@@ -1,0 +1,5 @@
+{
+  "_note": "Synthetic job descriptions for evaluation.",
+  "fullstack_required_preferred": "Full-Stack Developer (Graduate)\n\nWe are hiring a graduate full-stack developer to build and maintain web applications.\n\nRequired:\n- JavaScript or TypeScript\n- React\n- Node.js and REST API development\n- SQL databases (PostgreSQL or MySQL)\n- Git\n\nPreferred:\n- Docker\n- AWS\n- Unit testing (Jest)\n\nResponsibilities:\n- Develop frontend features and backend APIs\n- Write tests and participate in code reviews\n\nQualifications: B.Tech/B.E. in Computer Science or related field. Contact: hr@example.com",
+  "data_analyst": "Junior Data Analyst\n\nMust have: SQL, Python, Tableau or Power BI, statistics.\nNice to have: Excel, communication skills.\nResponsibilities: build dashboards, clean data, present insights to stakeholders.\nQualification: Bachelor's degree in a quantitative field."
+}
